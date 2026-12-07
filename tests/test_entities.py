@@ -102,6 +102,30 @@ def test_sensor_extra_state_attributes_are_json_safe() -> None:
 
 
 @pytest.mark.feature("stock_management")
+def test_stock_sensor_exposes_locations_and_stock_catalog() -> None:
+    """Verify stock sensor includes the data required by location-based cards."""
+    entity = _build_sensor(ATTR_STOCK, [DummyProduct(id=5)])
+    entity.coordinator.data.stock_locations = [{"id": 3, "name": "Pantry"}]
+    entity.coordinator.data.stock_by_location = {
+        "3": [{"product_id": 5, "amount": 2.0}]
+    }
+    entity.coordinator.data.products_catalog = [
+        {"id": 5, "name": "Rice", "picture_file_name": "rice.jpg"}
+    ]
+    entity.coordinator.data.product_groups = [{"id": 2, "name": "Dry food"}]
+
+    attributes = entity.extra_state_attributes
+
+    assert attributes["locations"] == [{"id": 3, "name": "Pantry"}]
+    assert attributes["stock_by_location"]["3"] == [{"product_id": 5, "amount": 2.0}]
+    assert attributes["products_catalog"][0]["name"] == "Rice"
+    assert attributes["products_catalog"][0]["picture_url"] == product_picture_url(
+        "rice.jpg"
+    )
+    assert attributes["product_groups"] == [{"id": 2, "name": "Dry food"}]
+
+
+@pytest.mark.feature("stock_management")
 def test_sensor_stock_attributes_include_picture_url() -> None:
     """Verify stock sensor products carry the proxy URL of their picture."""
     entity = _build_sensor(ATTR_STOCK, [DummyProduct(picture_file_name="apple.jpg")])

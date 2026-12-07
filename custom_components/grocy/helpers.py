@@ -143,6 +143,8 @@ class MealPlanItemWrapper:
 
 def model_to_dict(model: Any) -> dict[str, Any]:
     """Convert Grocy model objects into serializable dictionaries."""
+    if isinstance(model, dict):
+        return dict(model)
     if hasattr(model, "as_dict"):
         return model.as_dict()
     if hasattr(model, "model_dump"):
@@ -160,6 +162,6 @@ def product_to_dict(product: Any) -> dict[str, Any]:
     """Convert a Grocy product into a dictionary including its picture URL."""
     props = model_to_dict(product)
     props["picture_url"] = product_picture_url(
-        getattr(product, "picture_file_name", None)
+        props.get("picture_file_name", getattr(product, "picture_file_name", None))
     )
     return props

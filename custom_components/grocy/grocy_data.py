@@ -72,6 +72,10 @@ class GrocyData:
         }
         self._grocy_url = grocy_url
         self._server_zone: tzinfo | None = None
+        self.stock_locations: list[dict[str, Any]] = []
+        self.stock_by_location: dict[str, list[dict[str, Any]]] = {}
+        self.products_catalog: list[dict[str, Any]] = []
+        self.product_groups: list[dict[str, Any]] = []
 
     def _server_now(self) -> datetime:
         """
@@ -99,7 +103,71 @@ class GrocyData:
         """Update stock data."""
 
         def wrapper():
-            return self.api.stock.current(include_units=True)
+            products = self.api.stock.current(include_units=True)
+
+            try:
+                locations = self.api.generic.list(EntityType.LOCATIONS) or []
+                locations = [
+                    location for location in locations if isinstance(location, dict)
+                ]
+            except Exception as error:
+                _LOGGER.warning("Unable to load Grocy stock locations: %s", error)
+                locations = []
+
+            try:
+                catalog = self.api.generic.list(EntityType.PRODUCTS) or []
+                self.products_catalog = [
+                    product for product in catalog if isinstance(product, dict)
+                ]
+            except Exception as error:
+                _LOGGER.warning("Unable to load Grocy product catalog: %s", error)
+                self.products_catalog = []
+
+            try:
+                groups = self.api.generic.list(EntityType.PRODUCT_GROUPS) or []
+                self.product_groups = [
+                    group for group in groups if isinstance(group, dict)
+                ]
+            except Exception as error:
+                _LOGGER.warning("Unable to load Grocy product groups: %s", error)
+                self.product_groups = []
+
+            stock_by_location: dict[str, list[dict[str, Any]]] = {}
+            entries_by_location = getattr(self.api.stock, "entries_by_location", None)
+            if callable(entries_by_location):
+                for location in locations:
+                    location_id = location.get("id")
+                    if location_id is None:
+                        continue
+                    try:
+                        entries = entries_by_location(int(location_id)) or []
+                        amounts: dict[int, float] = {}
+                        for entry in entries:
+                            if isinstance(entry, dict):
+                                product_id = entry.get("product_id")
+                                amount = entry.get("amount", 0)
+                            else:
+                                product_id = getattr(entry, "product_id", None)
+                                amount = getattr(entry, "amount", 0)
+                            if product_id is not None:
+                                product_id = int(product_id)
+                                amounts[product_id] = amounts.get(
+                                    product_id, 0
+                                ) + float(amount or 0)
+                        stock_by_location[str(location_id)] = [
+                            {"product_id": product_id, "amount": amount}
+                            for product_id, amount in amounts.items()
+                        ]
+                    except Exception as error:
+                        _LOGGER.warning(
+                            "Unable to load Grocy stock for location %s: %s",
+                            location_id,
+                            error,
+                        )
+
+            self.stock_locations = locations
+            self.stock_by_location = stock_by_location
+            return products
 
         return await self.hass.async_add_executor_job(wrapper)
 

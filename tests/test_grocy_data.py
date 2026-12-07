@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 from aiohttp import ClientError, hdrs, web
+from grocy.data_models.generic import EntityType
 
 from custom_components.grocy.const import (
     ATTR_BATTERIES,
@@ -115,6 +116,32 @@ async def test_async_update_stock_empty(grocy_data) -> None:
     grocy_data.api.stock.current.return_value = []
     result = await grocy_data.async_update_stock()
     assert result == []
+
+
+@pytest.mark.feature("stock_management")
+@pytest.mark.asyncio
+async def test_async_update_stock_includes_storage_locations(grocy_data) -> None:
+    """Verify stock refresh also collects locations and amounts per location."""
+    grocy_data.api.stock.current.return_value = [DummyProduct(id=5)]
+    grocy_data.api.generic.list.side_effect = lambda entity_type: {
+        EntityType.LOCATIONS: [{"id": 3, "name": "Pantry"}],
+        EntityType.PRODUCTS: [{"id": 5, "name": "Rice", "product_group_id": 2}],
+        EntityType.PRODUCT_GROUPS: [{"id": 2, "name": "Dry food"}],
+    }[entity_type]
+    grocy_data.api.stock.entries_by_location.return_value = [
+        SimpleNamespace(product_id=5, amount=1.5),
+        SimpleNamespace(product_id=5, amount=0.5),
+    ]
+
+    await grocy_data.async_update_stock()
+
+    assert grocy_data.stock_locations == [{"id": 3, "name": "Pantry"}]
+    assert grocy_data.stock_by_location == {"3": [{"product_id": 5, "amount": 2.0}]}
+    assert grocy_data.products_catalog == [
+        {"id": 5, "name": "Rice", "product_group_id": 2}
+    ]
+    assert grocy_data.product_groups == [{"id": 2, "name": "Dry food"}]
+    grocy_data.api.stock.entries_by_location.assert_called_once_with(3)
 
 
 # ─── async_update_chores ──────────────────────────────────────────────────────

@@ -11,6 +11,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN, NAME, VERSION
 from .coordinator import GrocyCoordinatorData, GrocyDataUpdateCoordinator
+from .helpers import product_to_dict
 from .json_encoder import CustomJSONEncoder
 
 # The list attributes grow with the Grocy data. When the attributes of a state
@@ -30,7 +31,11 @@ LIST_ATTRIBUTES = frozenset(
         "overdue_products",
         "overdue_tasks",
         "products",
+        "products_catalog",
+        "product_groups",
         "recipes",
+        "stock_by_location",
+        "stock_locations",
         "tasks",
     }
 )
@@ -68,12 +73,25 @@ class GrocyEntity(CoordinatorEntity[GrocyDataUpdateCoordinator]):
     def extra_state_attributes(self) -> GrocyCoordinatorData | None:
         """Return the extra state attributes."""
         data = self.coordinator.data[self.entity_description.key]
-        if data and hasattr(self.entity_description, "attributes_fn"):
-            return json.loads(
+        if data is not None and hasattr(self.entity_description, "attributes_fn"):
+            attributes = json.loads(
                 json.dumps(
                     self.entity_description.attributes_fn(data),
                     cls=CustomJSONEncoder,
                 )
             )
+            if self.entity_description.key == "stock":
+                attributes["locations"] = self.coordinator.data.stock_locations or []
+                attributes["stock_by_location"] = (
+                    self.coordinator.data.stock_by_location or {}
+                )
+                attributes["products_catalog"] = [
+                    product_to_dict(product)
+                    for product in (self.coordinator.data.products_catalog or [])
+                ]
+                attributes["product_groups"] = (
+                    self.coordinator.data.product_groups or []
+                )
+            return attributes
 
         return None

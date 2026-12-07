@@ -35,7 +35,9 @@ Requires Grocy feature flag: `FEATURE_FLAG_STOCK`
 
 | Entity ID | State | Attributes | Icon |
 |-----------|-------|------------|------|
-| `sensor.grocy_stock` | Number of products in stock | `count`, `products` (list, each with `picture_url` and `quantity_unit_stock`) | mdi:fridge-outline |
+| `sensor.grocy_stock` | Number of products in stock | `count`, `products` (list, each with `picture_url` and `quantity_unit_stock`), `locations`, `stock_by_location`, `products_catalog`, `product_groups` | mdi:fridge-outline |
+
+`stock_by_location` maps each storage-location ID to its products and quantities. Unlike a product's configured default `location_id`, this reports where stock is actually stored. The location metadata and product catalog are included for dashboards and automations; no additional credentials or configuration are needed.
 
 #### Binary Sensors
 
@@ -132,6 +134,7 @@ response_variable: scanned
 |-----------|---------------|-------------------|
 | tests/test_entities.py | `test_sensor_native_value_counts_entities` | Stock sensor counts products correctly |
 | tests/test_entities.py | `test_sensor_extra_state_attributes_are_json_safe` | Stock sensor attributes are JSON-serializable |
+| tests/test_entities.py | `test_stock_sensor_exposes_locations_and_stock_catalog` | Stock sensor exposes storage locations, per-location quantities, product catalog, and groups |
 | tests/test_entities.py | `test_sensor_stock_attributes_include_picture_url` | Stock sensor products carry a picture URL |
 | tests/test_entities.py | `test_sensor_stock_attributes_picture_url_none_without_picture` | Stock product without a picture reports no URL |
 | tests/test_entities.py | `test_sensor_native_value_defaults_to_zero` | Stock sensor returns 0 when data is None |
@@ -170,6 +173,7 @@ response_variable: scanned
 | tests/test_todo.py | `test_todo_list_entity_stock_no_create` | Stock todo does not support CREATE |
 | tests/test_grocy_data.py | `test_async_update_stock_returns_products` | Stock data fetching returns products |
 | tests/test_grocy_data.py | `test_async_update_stock_empty` | Stock data fetching handles empty list |
+| tests/test_grocy_data.py | `test_async_update_stock_includes_storage_locations` | Stock update aggregates product quantities for each storage location |
 | tests/test_helpers.py | `test_product_picture_url_points_at_the_product_pictures_group` | Product pictures are proxied from the product pictures group |
 | tests/test_helpers.py | `test_product_picture_url_without_a_picture` | Product without a picture has no URL |
 | tests/test_helpers.py | `test_product_to_dict_adds_the_picture_url` | Serialized product carries its picture URL |
