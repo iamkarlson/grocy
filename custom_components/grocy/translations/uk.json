@@ -94,14 +94,26 @@
             "chores": {
                 "name": "Хатні справи"
             },
+            "locations": {
+                "name": "Місця зберігання"
+            },
             "meal_plan": {
                 "name": "План харчування"
+            },
+            "product_groups": {
+                "name": "Групи товарів"
+            },
+            "quantity_units": {
+                "name": "Одиниці вимірювання"
             },
             "recipes": {
                 "name": "Рецепти"
             },
             "shopping_list": {
                 "name": "Список покупок"
+            },
+            "shopping_locations": {
+                "name": "Місця покупок"
             },
             "stock": {
                 "name": "Запаси"

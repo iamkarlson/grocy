@@ -26,14 +26,18 @@ from custom_components.grocy.const import (
     ATTR_CHORES,
     ATTR_EXPIRED_PRODUCTS,
     ATTR_EXPIRING_PRODUCTS,
+    ATTR_LOCATIONS,
     ATTR_MEAL_PLAN,
     ATTR_MISSING_PRODUCTS,
     ATTR_OVERDUE_BATTERIES,
     ATTR_OVERDUE_CHORES,
     ATTR_OVERDUE_PRODUCTS,
     ATTR_OVERDUE_TASKS,
+    ATTR_PRODUCT_GROUPS,
+    ATTR_QUANTITY_UNITS,
     ATTR_RECIPES,
     ATTR_SHOPPING_LIST,
+    ATTR_SHOPPING_LOCATIONS,
     ATTR_STOCK,
     ATTR_TASKS,
     DOMAIN,
@@ -147,6 +151,10 @@ async def test_available_entities_all_features() -> None:
 
     expected = {
         ATTR_STOCK,
+        ATTR_LOCATIONS,
+        ATTR_SHOPPING_LOCATIONS,
+        ATTR_PRODUCT_GROUPS,
+        ATTR_QUANTITY_UNITS,
         ATTR_MISSING_PRODUCTS,
         ATTR_EXPIRED_PRODUCTS,
         ATTR_EXPIRING_PRODUCTS,
@@ -170,6 +178,10 @@ async def test_available_entities_stock_only() -> None:
     result = await _async_get_available_entities(grocy_data)
 
     assert ATTR_STOCK in result
+    assert ATTR_LOCATIONS in result
+    assert ATTR_SHOPPING_LOCATIONS in result
+    assert ATTR_PRODUCT_GROUPS in result
+    assert ATTR_QUANTITY_UNITS in result
     assert ATTR_MISSING_PRODUCTS in result
     assert ATTR_EXPIRED_PRODUCTS in result
     assert ATTR_EXPIRING_PRODUCTS in result
@@ -199,7 +211,13 @@ async def test_available_entities_shopping_list_only() -> None:
     grocy_data = _make_grocy_data({"FEATURE_FLAG_SHOPPINGLIST"})
     result = await _async_get_available_entities(grocy_data)
 
-    assert result == [ATTR_SHOPPING_LIST]
+    assert set(result) == {
+        ATTR_SHOPPING_LIST,
+        ATTR_LOCATIONS,
+        ATTR_SHOPPING_LOCATIONS,
+        ATTR_PRODUCT_GROUPS,
+        ATTR_QUANTITY_UNITS,
+    }
 
 
 @pytest.mark.asyncio

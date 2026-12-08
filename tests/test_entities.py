@@ -24,14 +24,18 @@ from custom_components.grocy.const import (
     ATTR_CHORES,
     ATTR_EXPIRED_PRODUCTS,
     ATTR_EXPIRING_PRODUCTS,
+    ATTR_LOCATIONS,
     ATTR_MEAL_PLAN,
     ATTR_MISSING_PRODUCTS,
     ATTR_OVERDUE_BATTERIES,
     ATTR_OVERDUE_CHORES,
     ATTR_OVERDUE_PRODUCTS,
     ATTR_OVERDUE_TASKS,
+    ATTR_PRODUCT_GROUPS,
+    ATTR_QUANTITY_UNITS,
     ATTR_RECIPES,
     ATTR_SHOPPING_LIST,
+    ATTR_SHOPPING_LOCATIONS,
     ATTR_STOCK,
     ATTR_TASKS,
 )
@@ -99,6 +103,36 @@ def test_sensor_extra_state_attributes_are_json_safe() -> None:
     attributes = entity.extra_state_attributes
     assert attributes["count"] == 1
     assert attributes["products"][0]["id"] == 99
+
+
+@pytest.mark.feature("stock_management")
+@pytest.mark.parametrize(
+    ("entity_key", "attribute_key"),
+    [
+        (ATTR_LOCATIONS, "locations"),
+        (ATTR_SHOPPING_LOCATIONS, "shopping_locations"),
+        (ATTR_PRODUCT_GROUPS, "product_groups"),
+        (ATTR_QUANTITY_UNITS, "quantity_units"),
+    ],
+)
+def test_reference_sensors_expose_object_collections(
+    entity_key: str, attribute_key: str
+) -> None:
+    """Verify each reference sensor exposes its objects and count."""
+    objects = [{"id": 1, "name": "Example"}]
+    entity = _build_sensor(entity_key, objects)
+
+    assert entity.native_value == 1
+    assert entity.extra_state_attributes == {
+        attribute_key: objects,
+        "count": 1,
+    }
+    empty_entity = _build_sensor(entity_key, [])
+    assert empty_entity.native_value == 0
+    assert empty_entity.extra_state_attributes == {
+        attribute_key: [],
+        "count": 0,
+    }
 
 
 @pytest.mark.feature("stock_management")

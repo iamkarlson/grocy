@@ -94,14 +94,26 @@
             "chores": {
                 "name": "Tarefas domésticas"
             },
+            "locations": {
+                "name": "Locais de armazenamento"
+            },
             "meal_plan": {
                 "name": "Plano de refeições"
+            },
+            "product_groups": {
+                "name": "Grupos de produtos"
+            },
+            "quantity_units": {
+                "name": "Unidades de quantidade"
             },
             "recipes": {
                 "name": "Receitas"
             },
             "shopping_list": {
                 "name": "Lista de compras"
+            },
+            "shopping_locations": {
+                "name": "Locais de compra"
             },
             "stock": {
                 "name": "Stock"

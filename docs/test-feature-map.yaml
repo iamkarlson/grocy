@@ -14,6 +14,7 @@ features:
         functions:
           - test_sensor_native_value_counts_entities
           - test_sensor_extra_state_attributes_are_json_safe
+          - test_reference_sensors_expose_object_collections
           - test_sensor_stock_attributes_include_picture_url
           - test_sensor_stock_attributes_picture_url_none_without_picture
           - test_sensor_native_value_defaults_to_zero
@@ -64,6 +65,7 @@ features:
         functions:
           - test_async_update_stock_returns_products
           - test_async_update_stock_empty
+          - test_async_update_reference_collections
           - test_async_update_expiring_products
           - test_async_update_expiring_products_uses_due_soon_days
           - test_async_update_expiring_products_due_soon_days_zero

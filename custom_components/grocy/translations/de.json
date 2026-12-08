@@ -94,14 +94,26 @@
             "chores": {
                 "name": "Hausarbeiten"
             },
+            "locations": {
+                "name": "Lagerorte"
+            },
             "meal_plan": {
                 "name": "Speiseplan"
+            },
+            "product_groups": {
+                "name": "Produktgruppen"
+            },
+            "quantity_units": {
+                "name": "Mengeneinheiten"
             },
             "recipes": {
                 "name": "Rezepte"
             },
             "shopping_list": {
                 "name": "Einkaufszettel"
+            },
+            "shopping_locations": {
+                "name": "Einkaufsorte"
             },
             "stock": {
                 "name": "Bestand"

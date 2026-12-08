@@ -10,25 +10,30 @@ from __future__ import annotations
 
 import datetime as dt
 from types import SimpleNamespace
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock, call, patch
 from zoneinfo import ZoneInfo
 
 import pytest
 from aiohttp import ClientError, hdrs, web
+from grocy.data_models.generic import EntityType
 
 from custom_components.grocy.const import (
     ATTR_BATTERIES,
     ATTR_CHORES,
     ATTR_EXPIRED_PRODUCTS,
     ATTR_EXPIRING_PRODUCTS,
+    ATTR_LOCATIONS,
     ATTR_MEAL_PLAN,
     ATTR_MISSING_PRODUCTS,
     ATTR_OVERDUE_BATTERIES,
     ATTR_OVERDUE_CHORES,
     ATTR_OVERDUE_PRODUCTS,
     ATTR_OVERDUE_TASKS,
+    ATTR_PRODUCT_GROUPS,
+    ATTR_QUANTITY_UNITS,
     ATTR_RECIPES,
     ATTR_SHOPPING_LIST,
+    ATTR_SHOPPING_LOCATIONS,
     ATTR_STOCK,
     ATTR_TASKS,
     CONF_API_KEY,
@@ -115,6 +120,27 @@ async def test_async_update_stock_empty(grocy_data) -> None:
     grocy_data.api.stock.current.return_value = []
     result = await grocy_data.async_update_stock()
     assert result == []
+
+
+@pytest.mark.feature("stock_management")
+@pytest.mark.asyncio
+async def test_async_update_reference_collections(grocy_data) -> None:
+    """Verify reference sensors retrieve their matching Grocy object types."""
+    collection = [{"id": 1, "name": "Example"}]
+    grocy_data.api.generic.list.return_value = collection
+    expected = [
+        (ATTR_LOCATIONS, EntityType.LOCATIONS),
+        (ATTR_SHOPPING_LOCATIONS, EntityType.SHOPPING_LOCATIONS),
+        (ATTR_PRODUCT_GROUPS, EntityType.PRODUCT_GROUPS),
+        (ATTR_QUANTITY_UNITS, EntityType.QUANTITY_UNITS),
+    ]
+
+    for entity_key, _ in expected:
+        assert await grocy_data.async_update_data(entity_key) == collection
+
+    assert grocy_data.api.generic.list.call_args_list == [
+        call(entity_type) for _, entity_type in expected
+    ]
 
 
 # ─── async_update_chores ──────────────────────────────────────────────────────
@@ -757,11 +783,15 @@ async def test_async_update_recipes(grocy_data) -> None:
 
 @pytest.mark.feature("cross_cutting")
 def test_all_entity_keys_have_update_methods(hass, mock_grocy) -> None:
-    """Verify all 14 entity keys mapped to update methods."""
+    """Verify all entity keys are mapped to update methods."""
     hass.async_add_executor_job = AsyncMock()
     data = GrocyData(hass, mock_grocy, "https://exemple.com")
     expected_keys = {
         ATTR_STOCK,
+        ATTR_LOCATIONS,
+        ATTR_SHOPPING_LOCATIONS,
+        ATTR_PRODUCT_GROUPS,
+        ATTR_QUANTITY_UNITS,
         ATTR_CHORES,
         ATTR_TASKS,
         ATTR_SHOPPING_LIST,

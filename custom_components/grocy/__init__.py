@@ -24,14 +24,18 @@ from .const import (
     ATTR_CHORES,
     ATTR_EXPIRED_PRODUCTS,
     ATTR_EXPIRING_PRODUCTS,
+    ATTR_LOCATIONS,
     ATTR_MEAL_PLAN,
     ATTR_MISSING_PRODUCTS,
     ATTR_OVERDUE_BATTERIES,
     ATTR_OVERDUE_CHORES,
     ATTR_OVERDUE_PRODUCTS,
     ATTR_OVERDUE_TASKS,
+    ATTR_PRODUCT_GROUPS,
+    ATTR_QUANTITY_UNITS,
     ATTR_RECIPES,
     ATTR_SHOPPING_LIST,
+    ATTR_SHOPPING_LOCATIONS,
     ATTR_STOCK,
     ATTR_TASKS,
     DOMAIN,
@@ -106,6 +110,14 @@ async def _async_get_available_entities(grocy_data: GrocyData) -> list[str]:
     if grocy_config:
         if "FEATURE_FLAG_STOCK" in grocy_config.enabled_features:
             available_entities.append(ATTR_STOCK)
+            available_entities.extend(
+                [
+                    ATTR_LOCATIONS,
+                    ATTR_SHOPPING_LOCATIONS,
+                    ATTR_PRODUCT_GROUPS,
+                    ATTR_QUANTITY_UNITS,
+                ]
+            )
             available_entities.append(ATTR_MISSING_PRODUCTS)
             available_entities.append(ATTR_EXPIRED_PRODUCTS)
             available_entities.append(ATTR_EXPIRING_PRODUCTS)
@@ -113,6 +125,15 @@ async def _async_get_available_entities(grocy_data: GrocyData) -> list[str]:
 
         if "FEATURE_FLAG_SHOPPINGLIST" in grocy_config.enabled_features:
             available_entities.append(ATTR_SHOPPING_LIST)
+            if "FEATURE_FLAG_STOCK" not in grocy_config.enabled_features:
+                available_entities.extend(
+                    [
+                        ATTR_LOCATIONS,
+                        ATTR_SHOPPING_LOCATIONS,
+                        ATTR_PRODUCT_GROUPS,
+                        ATTR_QUANTITY_UNITS,
+                    ]
+                )
 
         if "FEATURE_FLAG_TASKS" in grocy_config.enabled_features:
             available_entities.append(ATTR_TASKS)

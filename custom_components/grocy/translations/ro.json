@@ -94,14 +94,26 @@
             "chores": {
                 "name": "Activități"
             },
+            "locations": {
+                "name": "Locații de depozitare"
+            },
             "meal_plan": {
                 "name": "Plan de masă"
+            },
+            "product_groups": {
+                "name": "Grupuri de produse"
+            },
+            "quantity_units": {
+                "name": "Unități de măsură"
             },
             "recipes": {
                 "name": "Rețete"
             },
             "shopping_list": {
                 "name": "Listă de cumpărături"
+            },
+            "shopping_locations": {
+                "name": "Locații de cumpărături"
             },
             "stock": {
                 "name": "Stoc"

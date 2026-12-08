@@ -39,6 +39,10 @@ type GrocyConfigEntry = ConfigEntry[GrocyDataUpdateCoordinator]
 class GrocyCoordinatorData:
     batteries: list[Battery] | None = None
     chores: list[Chore] | None = None
+    locations: list[dict] | None = None
+    shopping_locations: list[dict] | None = None
+    product_groups: list[dict] | None = None
+    quantity_units: list[dict] | None = None
     expired_products: list[Product] | None = None
     expiring_products: list[Product] | None = None
     meal_plan: list[MealPlanItemWrapper] | None = None

@@ -135,6 +135,18 @@
             },
             "recipes": {
                 "name": "Recipes"
+            },
+            "locations": {
+                "name": "Storage locations"
+            },
+            "shopping_locations": {
+                "name": "Shopping locations"
+            },
+            "product_groups": {
+                "name": "Product groups"
+            },
+            "quantity_units": {
+                "name": "Quantity units"
             }
         },
         "todo": {
