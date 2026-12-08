@@ -27,6 +27,7 @@ from .const import (
     ATTR_EXPIRING_PRODUCTS,
     ATTR_LOCATIONS,
     ATTR_MEAL_PLAN,
+    ATTR_MEAL_PLAN_SECTIONS,
     ATTR_MISSING_PRODUCTS,
     ATTR_OVERDUE_BATTERIES,
     ATTR_OVERDUE_CHORES,
@@ -72,6 +73,7 @@ class GrocyData:
             ATTR_OVERDUE_PRODUCTS: self.async_update_overdue_products,
             ATTR_MISSING_PRODUCTS: self.async_update_missing_products,
             ATTR_MEAL_PLAN: self.async_update_meal_plan,
+            ATTR_MEAL_PLAN_SECTIONS: self.async_update_meal_plan_sections,
             ATTR_OVERDUE_CHORES: self.async_update_overdue_chores,
             ATTR_OVERDUE_TASKS: self.async_update_overdue_tasks,
             ATTR_BATTERIES: self.async_update_batteries,
@@ -280,6 +282,12 @@ class GrocyData:
             return sorted(plan, key=lambda item: item.meal_plan.day)
 
         return await self.hass.async_add_executor_job(wrapper)
+
+    async def async_update_meal_plan_sections(self):
+        """Update the configured meal plan sections."""
+        return await self._async_update_generic_collection(
+            EntityType.MEAL_PLAN_SECTIONS
+        )
 
     async def async_update_batteries(self) -> list[Battery]:
         """Update batteries."""

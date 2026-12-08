@@ -100,6 +100,9 @@
             "meal_plan": {
                 "name": "Plan obroka"
             },
+            "meal_plan_sections": {
+                "name": "Odjeljci plana obroka"
+            },
             "product_groups": {
                 "name": "Grupe proizvoda"
             },

@@ -24,6 +24,7 @@ LIST_ATTRIBUTES = frozenset(
         "expired_products",
         "expiring_products",
         "meals",
+        "sections",
         "missing_products",
         "overdue_batteries",
         "overdue_chores",

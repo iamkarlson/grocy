@@ -121,6 +121,9 @@
             "meal_plan": {
                 "name": "Meal plan"
             },
+            "meal_plan_sections": {
+                "name": "Meal plan sections"
+            },
             "shopping_list": {
                 "name": "Shopping list"
             },

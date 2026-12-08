@@ -26,6 +26,7 @@ from custom_components.grocy.const import (
     ATTR_EXPIRING_PRODUCTS,
     ATTR_LOCATIONS,
     ATTR_MEAL_PLAN,
+    ATTR_MEAL_PLAN_SECTIONS,
     ATTR_MISSING_PRODUCTS,
     ATTR_OVERDUE_BATTERIES,
     ATTR_OVERDUE_CHORES,
@@ -241,6 +242,19 @@ def test_sensor_meal_plan_counts() -> None:
     assert entity.native_value == 1
     attrs = entity.extra_state_attributes
     assert "meals" in attrs
+
+
+@pytest.mark.feature("meal_planning")
+def test_sensor_meal_plan_sections_counts() -> None:
+    """Verify configured meal sections are exposed by the sensor."""
+    entity = _build_sensor(
+        ATTR_MEAL_PLAN_SECTIONS,
+        [{"id": 1, "name": "Breakfast"}, {"id": 2, "name": "Lunch"}],
+    )
+    assert entity.native_value == 2
+    attrs = entity.extra_state_attributes
+    assert attrs["count"] == 2
+    assert attrs["sections"][0]["name"] == "Breakfast"
 
 
 @pytest.mark.feature("meal_planning")

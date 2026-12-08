@@ -26,6 +26,7 @@ from .const import (
     ATTR_EXPIRING_PRODUCTS,
     ATTR_LOCATIONS,
     ATTR_MEAL_PLAN,
+    ATTR_MEAL_PLAN_SECTIONS,
     ATTR_MISSING_PRODUCTS,
     ATTR_OVERDUE_BATTERIES,
     ATTR_OVERDUE_CHORES,
@@ -145,6 +146,7 @@ async def _async_get_available_entities(grocy_data: GrocyData) -> list[str]:
 
         if "FEATURE_FLAG_RECIPES" in grocy_config.enabled_features:
             available_entities.append(ATTR_MEAL_PLAN)
+            available_entities.append(ATTR_MEAL_PLAN_SECTIONS)
             available_entities.append(ATTR_RECIPES)
 
         if "FEATURE_FLAG_BATTERIES" in grocy_config.enabled_features:

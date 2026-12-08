@@ -20,6 +20,7 @@ from .const import (
     ATTR_CHORES,
     ATTR_LOCATIONS,
     ATTR_MEAL_PLAN,
+    ATTR_MEAL_PLAN_SECTIONS,
     ATTR_PRODUCT_GROUPS,
     ATTR_QUANTITY_UNITS,
     ATTR_RECIPES,
@@ -97,6 +98,19 @@ SENSORS: tuple[GrocySensorEntityDescription, ...] = (
         exists_fn=lambda entities: ATTR_MEAL_PLAN in entities,
         attributes_fn=lambda data: {
             "meals": [model_to_dict(x) for x in data],
+            "count": len(data),
+        },
+    ),
+    GrocySensorEntityDescription(
+        key=ATTR_MEAL_PLAN_SECTIONS,
+        translation_key=ATTR_MEAL_PLAN_SECTIONS,
+        native_unit_of_measurement=ITEMS,
+        state_class=SensorStateClass.MEASUREMENT,
+        icon="mdi:silverware-fork-knife",
+        entity_registry_enabled_default=True,
+        exists_fn=lambda entities: ATTR_MEAL_PLAN_SECTIONS in entities,
+        attributes_fn=lambda data: {
+            "sections": [model_to_dict(x) for x in data],
             "count": len(data),
         },
     ),

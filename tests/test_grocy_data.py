@@ -24,6 +24,7 @@ from custom_components.grocy.const import (
     ATTR_EXPIRING_PRODUCTS,
     ATTR_LOCATIONS,
     ATTR_MEAL_PLAN,
+    ATTR_MEAL_PLAN_SECTIONS,
     ATTR_MISSING_PRODUCTS,
     ATTR_OVERDUE_BATTERIES,
     ATTR_OVERDUE_CHORES,
@@ -388,6 +389,19 @@ async def test_async_update_meal_plan_empty(grocy_data) -> None:
     grocy_data.api.meal_plan.items.return_value = []
     result = await grocy_data.async_update_meal_plan()
     assert result == []
+
+
+@pytest.mark.feature("meal_planning")
+@pytest.mark.asyncio
+async def test_async_update_meal_plan_sections(grocy_data) -> None:
+    """Fetch configured meal sections from Grocy."""
+    sections = [{"id": 1, "name": "Breakfast"}, {"id": 2, "name": "Lunch"}]
+    grocy_data.api.generic.list.return_value = sections
+
+    result = await grocy_data.async_update_meal_plan_sections()
+
+    assert result == sections
+    grocy_data.api.generic.list.assert_called_once_with(EntityType.MEAL_PLAN_SECTIONS)
 
 
 # ─── async_update_batteries ───────────────────────────────────────────────────
@@ -800,6 +814,7 @@ def test_all_entity_keys_have_update_methods(hass, mock_grocy) -> None:
         ATTR_OVERDUE_PRODUCTS,
         ATTR_MISSING_PRODUCTS,
         ATTR_MEAL_PLAN,
+        ATTR_MEAL_PLAN_SECTIONS,
         ATTR_OVERDUE_CHORES,
         ATTR_OVERDUE_TASKS,
         ATTR_BATTERIES,

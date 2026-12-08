@@ -46,6 +46,7 @@ class GrocyCoordinatorData:
     expired_products: list[Product] | None = None
     expiring_products: list[Product] | None = None
     meal_plan: list[MealPlanItemWrapper] | None = None
+    meal_plan_sections: list[dict] | None = None
     missing_products: list[Product] | None = None
     overdue_batteries: list[Battery] | None = None
     overdue_chores: list[Chore] | None = None
