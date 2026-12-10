@@ -36,6 +36,7 @@ Requires Grocy feature flag: `FEATURE_FLAG_STOCK`
 | Entity ID | State | Attributes | Icon |
 |-----------|-------|------------|------|
 | `sensor.grocy_stock` | Number of products in stock | `count`, `products` (list, each with `picture_url` and `quantity_unit_stock`) | mdi:fridge-outline |
+| `sensor.grocy_products` | Number of products in the Grocy catalog | `count`, `products_catalog` | mdi:database-outline |
 
 #### Binary Sensors
 

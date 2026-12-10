@@ -97,6 +97,9 @@
             "meal_plan": {
                 "name": "Maaltijdplan"
             },
+            "products": {
+                "name": "Alle producten"
+            },
             "recipes": {
                 "name": "Recepten"
             },

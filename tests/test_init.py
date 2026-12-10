@@ -32,6 +32,7 @@ from custom_components.grocy.const import (
     ATTR_OVERDUE_CHORES,
     ATTR_OVERDUE_PRODUCTS,
     ATTR_OVERDUE_TASKS,
+    ATTR_PRODUCTS,
     ATTR_RECIPES,
     ATTR_SHOPPING_LIST,
     ATTR_STOCK,
@@ -147,6 +148,7 @@ async def test_available_entities_all_features() -> None:
 
     expected = {
         ATTR_STOCK,
+        ATTR_PRODUCTS,
         ATTR_MISSING_PRODUCTS,
         ATTR_EXPIRED_PRODUCTS,
         ATTR_EXPIRING_PRODUCTS,
@@ -170,6 +172,7 @@ async def test_available_entities_stock_only() -> None:
     result = await _async_get_available_entities(grocy_data)
 
     assert ATTR_STOCK in result
+    assert ATTR_PRODUCTS in result
     assert ATTR_MISSING_PRODUCTS in result
     assert ATTR_EXPIRED_PRODUCTS in result
     assert ATTR_EXPIRING_PRODUCTS in result

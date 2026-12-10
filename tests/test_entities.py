@@ -30,6 +30,7 @@ from custom_components.grocy.const import (
     ATTR_OVERDUE_CHORES,
     ATTR_OVERDUE_PRODUCTS,
     ATTR_OVERDUE_TASKS,
+    ATTR_PRODUCTS,
     ATTR_RECIPES,
     ATTR_SHOPPING_LIST,
     ATTR_STOCK,
@@ -114,6 +115,19 @@ def test_sensor_stock_attributes_picture_url_none_without_picture() -> None:
     """Verify a stock product without a picture reports no URL."""
     entity = _build_sensor(ATTR_STOCK, [DummyProduct()])
     assert entity.extra_state_attributes["products"][0]["picture_url"] is None
+
+
+@pytest.mark.feature("stock_management")
+def test_sensor_product_catalog_attributes() -> None:
+    """Verify the products sensor exposes the complete product catalog."""
+    catalog = [{"id": 12, "name": "Example", "active": 1}]
+    entity = _build_sensor(ATTR_PRODUCTS, catalog)
+
+    assert entity.native_value == 1
+    assert entity.extra_state_attributes == {
+        "products_catalog": catalog,
+        "count": 1,
+    }
 
 
 @pytest.mark.feature("stock_management")

@@ -19,6 +19,7 @@ from .const import (
     ATTR_BATTERIES,
     ATTR_CHORES,
     ATTR_MEAL_PLAN,
+    ATTR_PRODUCTS,
     ATTR_RECIPES,
     ATTR_SHOPPING_LIST,
     ATTR_STOCK,
@@ -117,6 +118,19 @@ SENSORS: tuple[GrocySensorEntityDescription, ...] = (
         exists_fn=lambda entities: ATTR_STOCK in entities,
         attributes_fn=lambda data: {
             "products": [product_to_dict(x) for x in data],
+            "count": len(data),
+        },
+    ),
+    GrocySensorEntityDescription(
+        key=ATTR_PRODUCTS,
+        translation_key=ATTR_PRODUCTS,
+        native_unit_of_measurement=PRODUCTS,
+        state_class=SensorStateClass.MEASUREMENT,
+        icon="mdi:database-outline",
+        entity_registry_enabled_default=True,
+        exists_fn=lambda entities: ATTR_PRODUCTS in entities,
+        attributes_fn=lambda data: {
+            "products_catalog": [model_to_dict(x) for x in data],
             "count": len(data),
         },
     ),

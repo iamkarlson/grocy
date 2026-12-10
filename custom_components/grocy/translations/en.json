@@ -135,6 +135,9 @@
             },
             "recipes": {
                 "name": "Recipes"
+            },
+            "products": {
+                "name": "All products"
             }
         },
         "todo": {

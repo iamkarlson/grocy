@@ -97,6 +97,9 @@
             "meal_plan": {
                 "name": "Plan de masă"
             },
+            "products": {
+                "name": "Toate produsele"
+            },
             "recipes": {
                 "name": "Rețete"
             },
