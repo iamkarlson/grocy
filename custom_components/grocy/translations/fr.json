@@ -97,6 +97,9 @@
             "meal_plan": {
                 "name": "Prévisions des menus"
             },
+            "products": {
+                "name": "Tous les produits"
+            },
             "recipes": {
                 "name": "Recettes"
             },

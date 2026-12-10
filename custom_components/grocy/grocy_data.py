@@ -31,6 +31,7 @@ from .const import (
     ATTR_OVERDUE_CHORES,
     ATTR_OVERDUE_PRODUCTS,
     ATTR_OVERDUE_TASKS,
+    ATTR_PRODUCTS,
     ATTR_RECIPES,
     ATTR_SHOPPING_LIST,
     ATTR_STOCK,
@@ -56,6 +57,7 @@ class GrocyData:
         self.due_soon_days: int | None = None
         self.entity_update_method = {
             ATTR_STOCK: self.async_update_stock,
+            ATTR_PRODUCTS: self.async_update_products,
             ATTR_CHORES: self.async_update_chores,
             ATTR_TASKS: self.async_update_tasks,
             ATTR_SHOPPING_LIST: self.async_update_shopping_list,
@@ -100,6 +102,14 @@ class GrocyData:
 
         def wrapper():
             return self.api.stock.current(include_units=True)
+
+        return await self.hass.async_add_executor_job(wrapper)
+
+    async def async_update_products(self):
+        """Update the full Grocy product catalog."""
+
+        def wrapper():
+            return self.api.generic.list(EntityType.PRODUCTS)
 
         return await self.hass.async_add_executor_job(wrapper)
 

@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 from aiohttp import ClientError, hdrs, web
+from grocy.data_models.generic import EntityType
 
 from custom_components.grocy.const import (
     ATTR_BATTERIES,
@@ -27,6 +28,7 @@ from custom_components.grocy.const import (
     ATTR_OVERDUE_CHORES,
     ATTR_OVERDUE_PRODUCTS,
     ATTR_OVERDUE_TASKS,
+    ATTR_PRODUCTS,
     ATTR_RECIPES,
     ATTR_SHOPPING_LIST,
     ATTR_STOCK,
@@ -115,6 +117,19 @@ async def test_async_update_stock_empty(grocy_data) -> None:
     grocy_data.api.stock.current.return_value = []
     result = await grocy_data.async_update_stock()
     assert result == []
+
+
+@pytest.mark.feature("stock_management")
+@pytest.mark.asyncio
+async def test_async_update_products_catalog(grocy_data) -> None:
+    """Verify all Grocy products are retrieved for the product catalog."""
+    products = [{"id": 12, "name": "Example"}]
+    grocy_data.api.generic.list.return_value = products
+
+    result = await grocy_data.async_update_data(ATTR_PRODUCTS)
+
+    assert result == products
+    grocy_data.api.generic.list.assert_called_once_with(EntityType.PRODUCTS)
 
 
 # ─── async_update_chores ──────────────────────────────────────────────────────
@@ -757,11 +772,12 @@ async def test_async_update_recipes(grocy_data) -> None:
 
 @pytest.mark.feature("cross_cutting")
 def test_all_entity_keys_have_update_methods(hass, mock_grocy) -> None:
-    """Verify all 14 entity keys mapped to update methods."""
+    """Verify all entity keys are mapped to update methods."""
     hass.async_add_executor_job = AsyncMock()
     data = GrocyData(hass, mock_grocy, "https://exemple.com")
     expected_keys = {
         ATTR_STOCK,
+        ATTR_PRODUCTS,
         ATTR_CHORES,
         ATTR_TASKS,
         ATTR_SHOPPING_LIST,

@@ -97,6 +97,9 @@
             "meal_plan": {
                 "name": "Plan obroka"
             },
+            "products": {
+                "name": "Svi proizvodi"
+            },
             "recipes": {
                 "name": "Recepti"
             },
