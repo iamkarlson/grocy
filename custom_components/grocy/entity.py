@@ -32,6 +32,7 @@ LIST_ATTRIBUTES = frozenset(
         "overdue_tasks",
         "locations",
         "shopping_locations",
+        "shopping_lists",
         "product_groups",
         "quantity_units",
         "products",

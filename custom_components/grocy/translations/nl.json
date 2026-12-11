@@ -115,6 +115,9 @@
             "shopping_list": {
                 "name": "Boodschappenlijst"
             },
+            "shopping_lists": {
+                "name": "Boodschappenlijsten"
+            },
             "shopping_locations": {
                 "name": "Winkellocaties"
             },

@@ -115,6 +115,9 @@
             "shopping_list": {
                 "name": "Popis za kupnju"
             },
+            "shopping_lists": {
+                "name": "Popisi za kupnju"
+            },
             "shopping_locations": {
                 "name": "Lokacije za kupovinu"
             },

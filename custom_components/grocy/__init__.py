@@ -36,6 +36,7 @@ from .const import (
     ATTR_QUANTITY_UNITS,
     ATTR_RECIPES,
     ATTR_SHOPPING_LIST,
+    ATTR_SHOPPING_LISTS,
     ATTR_SHOPPING_LOCATIONS,
     ATTR_STOCK,
     ATTR_TASKS,
@@ -126,6 +127,7 @@ async def _async_get_available_entities(grocy_data: GrocyData) -> list[str]:
 
         if "FEATURE_FLAG_SHOPPINGLIST" in grocy_config.enabled_features:
             available_entities.append(ATTR_SHOPPING_LIST)
+            available_entities.append(ATTR_SHOPPING_LISTS)
             if "FEATURE_FLAG_STOCK" not in grocy_config.enabled_features:
                 available_entities.extend(
                     [

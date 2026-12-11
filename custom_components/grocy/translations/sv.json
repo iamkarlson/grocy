@@ -115,6 +115,9 @@
             "shopping_list": {
                 "name": "Inköpslista"
             },
+            "shopping_lists": {
+                "name": "Inköpslistor"
+            },
             "shopping_locations": {
                 "name": "Inköpsställen"
             },

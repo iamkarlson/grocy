@@ -127,6 +127,9 @@
             "shopping_list": {
                 "name": "Shopping list"
             },
+            "shopping_lists": {
+                "name": "Shopping lists"
+            },
             "stock": {
                 "name": "Stock"
             },

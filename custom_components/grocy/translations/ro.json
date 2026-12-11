@@ -115,6 +115,9 @@
             "shopping_list": {
                 "name": "Listă de cumpărături"
             },
+            "shopping_lists": {
+                "name": "Liste de cumpărături"
+            },
             "shopping_locations": {
                 "name": "Locații de cumpărături"
             },

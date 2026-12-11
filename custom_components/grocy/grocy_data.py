@@ -37,6 +37,7 @@ from .const import (
     ATTR_QUANTITY_UNITS,
     ATTR_RECIPES,
     ATTR_SHOPPING_LIST,
+    ATTR_SHOPPING_LISTS,
     ATTR_SHOPPING_LOCATIONS,
     ATTR_STOCK,
     ATTR_TASKS,
@@ -68,6 +69,7 @@ class GrocyData:
             ATTR_CHORES: self.async_update_chores,
             ATTR_TASKS: self.async_update_tasks,
             ATTR_SHOPPING_LIST: self.async_update_shopping_list,
+            ATTR_SHOPPING_LISTS: self.async_update_shopping_lists,
             ATTR_EXPIRING_PRODUCTS: self.async_update_expiring_products,
             ATTR_EXPIRED_PRODUCTS: self.async_update_expired_products,
             ATTR_OVERDUE_PRODUCTS: self.async_update_overdue_products,
@@ -225,6 +227,10 @@ class GrocyData:
             return self.api.shopping_list.items(get_details=True)
 
         return await self.hass.async_add_executor_job(wrapper)
+
+    async def async_update_shopping_lists(self):
+        """Update Grocy shopping-list definitions."""
+        return await self._async_update_generic_collection(EntityType.SHOPPING_LISTS)
 
     async def async_update_expiring_products(self):
         """Update expiring products data."""

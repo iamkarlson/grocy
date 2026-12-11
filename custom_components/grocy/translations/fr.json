@@ -115,6 +115,9 @@
             "shopping_list": {
                 "name": "Liste de courses"
             },
+            "shopping_lists": {
+                "name": "Listes de courses"
+            },
             "shopping_locations": {
                 "name": "Magasins"
             },

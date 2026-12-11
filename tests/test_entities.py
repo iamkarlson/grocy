@@ -36,6 +36,7 @@ from custom_components.grocy.const import (
     ATTR_QUANTITY_UNITS,
     ATTR_RECIPES,
     ATTR_SHOPPING_LIST,
+    ATTR_SHOPPING_LISTS,
     ATTR_SHOPPING_LOCATIONS,
     ATTR_STOCK,
     ATTR_TASKS,
@@ -282,6 +283,16 @@ def test_sensor_shopping_list_counts() -> None:
     assert entity.native_value == 1
     attrs = entity.extra_state_attributes
     assert "products" in attrs
+
+
+@pytest.mark.feature("shopping_list")
+def test_sensor_shopping_lists_counts() -> None:
+    """Verify shopping-list catalog sensor exposes IDs and names."""
+    entity = _build_sensor(ATTR_SHOPPING_LISTS, [{"id": 2, "name": "Weekly"}])
+    assert entity.native_value == 1
+    attrs = entity.extra_state_attributes
+    assert attrs["count"] == 1
+    assert attrs["shopping_lists"] == [{"id": 2, "name": "Weekly"}]
 
 
 # ─── Binary sensor for each entity type ───────────────────────────────────────

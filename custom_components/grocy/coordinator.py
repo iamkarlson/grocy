@@ -54,6 +54,7 @@ class GrocyCoordinatorData:
     overdue_tasks: list[Task] | None = None
     recipes: list[RecipeWrapper] | None = None
     shopping_list: list[ShoppingListProduct] | None = None
+    shopping_lists: list[dict] | None = None
     stock: list[Product] | None = None
     tasks: list[Task] | None = None
 

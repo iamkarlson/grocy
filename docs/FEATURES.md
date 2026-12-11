@@ -202,6 +202,7 @@ Requires Grocy feature flag: `FEATURE_FLAG_SHOPPINGLIST`
 | Entity ID | State | Attributes | Icon |
 |-----------|-------|------------|------|
 | `sensor.grocy_shopping_list` | Number of shopping list items | `count`, `products` (list, each with `shopping_list_id`) | mdi:cart-outline |
+| `sensor.grocy_shopping_lists` | Number of shopping lists | `count`, `shopping_lists` (list of list IDs and names) | mdi:format-list-bulleted |
 
 #### Todo Lists
 

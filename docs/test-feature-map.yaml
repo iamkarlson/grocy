@@ -91,6 +91,7 @@ features:
       - file: tests/test_entities.py
         functions:
           - test_sensor_shopping_list_counts
+          - test_sensor_shopping_lists_counts
       - file: tests/test_services.py
         functions:
           - test_add_missing_products_to_shopping_list_defaults_list

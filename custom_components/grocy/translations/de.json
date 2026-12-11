@@ -115,6 +115,9 @@
             "shopping_list": {
                 "name": "Einkaufszettel"
             },
+            "shopping_lists": {
+                "name": "Einkaufslisten"
+            },
             "shopping_locations": {
                 "name": "Einkaufsorte"
             },

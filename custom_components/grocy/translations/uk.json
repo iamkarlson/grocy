@@ -115,6 +115,9 @@
             "shopping_list": {
                 "name": "Список покупок"
             },
+            "shopping_lists": {
+                "name": "Списки покупок"
+            },
             "shopping_locations": {
                 "name": "Місця покупок"
             },
