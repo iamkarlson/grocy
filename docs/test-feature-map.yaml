@@ -14,6 +14,7 @@ features:
         functions:
           - test_sensor_native_value_counts_entities
           - test_sensor_extra_state_attributes_are_json_safe
+          - test_reference_sensors_expose_object_collections
           - test_sensor_stock_attributes_include_picture_url
           - test_sensor_stock_attributes_picture_url_none_without_picture
           - test_sensor_native_value_defaults_to_zero
@@ -64,6 +65,7 @@ features:
         functions:
           - test_async_update_stock_returns_products
           - test_async_update_stock_empty
+          - test_async_update_reference_collections
           - test_async_update_expiring_products
           - test_async_update_expiring_products_uses_due_soon_days
           - test_async_update_expiring_products_due_soon_days_zero
@@ -89,6 +91,7 @@ features:
       - file: tests/test_entities.py
         functions:
           - test_sensor_shopping_list_counts
+          - test_sensor_shopping_lists_counts
       - file: tests/test_services.py
         functions:
           - test_add_missing_products_to_shopping_list_defaults_list
@@ -205,6 +208,7 @@ features:
       - file: tests/test_entities.py
         functions:
           - test_sensor_meal_plan_counts
+          - test_sensor_meal_plan_sections_counts
           - test_sensor_recipes_counts
       - file: tests/test_services.py
         functions:
@@ -227,6 +231,7 @@ features:
         functions:
           - test_async_update_meal_plan_sorts_by_day
           - test_async_update_meal_plan_empty
+          - test_async_update_meal_plan_sections
           - test_async_update_recipes
       - file: tests/test_helpers.py
         functions:

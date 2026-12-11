@@ -39,9 +39,14 @@ type GrocyConfigEntry = ConfigEntry[GrocyDataUpdateCoordinator]
 class GrocyCoordinatorData:
     batteries: list[Battery] | None = None
     chores: list[Chore] | None = None
+    locations: list[dict] | None = None
+    shopping_locations: list[dict] | None = None
+    product_groups: list[dict] | None = None
+    quantity_units: list[dict] | None = None
     expired_products: list[Product] | None = None
     expiring_products: list[Product] | None = None
     meal_plan: list[MealPlanItemWrapper] | None = None
+    meal_plan_sections: list[dict] | None = None
     missing_products: list[Product] | None = None
     overdue_batteries: list[Battery] | None = None
     overdue_chores: list[Chore] | None = None
@@ -49,6 +54,7 @@ class GrocyCoordinatorData:
     overdue_tasks: list[Task] | None = None
     recipes: list[RecipeWrapper] | None = None
     shopping_list: list[ShoppingListProduct] | None = None
+    shopping_lists: list[dict] | None = None
     stock: list[Product] | None = None
     tasks: list[Task] | None = None
 

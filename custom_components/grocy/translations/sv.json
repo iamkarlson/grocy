@@ -94,14 +94,32 @@
             "chores": {
                 "name": "Sysslor"
             },
+            "locations": {
+                "name": "Förvaringsplatser"
+            },
             "meal_plan": {
                 "name": "Måltidsplan"
+            },
+            "meal_plan_sections": {
+                "name": "Måltidssektioner"
+            },
+            "product_groups": {
+                "name": "Produktgrupper"
+            },
+            "quantity_units": {
+                "name": "Mängdenheter"
             },
             "recipes": {
                 "name": "Recept"
             },
             "shopping_list": {
                 "name": "Inköpslista"
+            },
+            "shopping_lists": {
+                "name": "Inköpslistor"
+            },
+            "shopping_locations": {
+                "name": "Inköpsställen"
             },
             "stock": {
                 "name": "Lager"

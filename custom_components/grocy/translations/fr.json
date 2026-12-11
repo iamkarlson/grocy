@@ -94,14 +94,32 @@
             "chores": {
                 "name": "Corvées"
             },
+            "locations": {
+                "name": "Emplacements de stockage"
+            },
             "meal_plan": {
                 "name": "Prévisions des menus"
+            },
+            "meal_plan_sections": {
+                "name": "Sections des repas"
+            },
+            "product_groups": {
+                "name": "Groupes de produits"
+            },
+            "quantity_units": {
+                "name": "Unités de quantité"
             },
             "recipes": {
                 "name": "Recettes"
             },
             "shopping_list": {
                 "name": "Liste de courses"
+            },
+            "shopping_lists": {
+                "name": "Listes de courses"
+            },
+            "shopping_locations": {
+                "name": "Magasins"
             },
             "stock": {
                 "name": "Stock"

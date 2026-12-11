@@ -94,14 +94,32 @@
             "chores": {
                 "name": "Klusjes"
             },
+            "locations": {
+                "name": "Opslaglocaties"
+            },
             "meal_plan": {
                 "name": "Maaltijdplan"
+            },
+            "meal_plan_sections": {
+                "name": "Maaltijdcategorieën"
+            },
+            "product_groups": {
+                "name": "Productgroepen"
+            },
+            "quantity_units": {
+                "name": "Hoeveelheidseenheden"
             },
             "recipes": {
                 "name": "Recepten"
             },
             "shopping_list": {
                 "name": "Boodschappenlijst"
+            },
+            "shopping_lists": {
+                "name": "Boodschappenlijsten"
+            },
+            "shopping_locations": {
+                "name": "Winkellocaties"
             },
             "stock": {
                 "name": "Voorraad"

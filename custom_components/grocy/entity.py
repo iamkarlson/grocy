@@ -24,11 +24,17 @@ LIST_ATTRIBUTES = frozenset(
         "expired_products",
         "expiring_products",
         "meals",
+        "sections",
         "missing_products",
         "overdue_batteries",
         "overdue_chores",
         "overdue_products",
         "overdue_tasks",
+        "locations",
+        "shopping_locations",
+        "shopping_lists",
+        "product_groups",
+        "quantity_units",
         "products",
         "recipes",
         "tasks",
@@ -68,7 +74,7 @@ class GrocyEntity(CoordinatorEntity[GrocyDataUpdateCoordinator]):
     def extra_state_attributes(self) -> GrocyCoordinatorData | None:
         """Return the extra state attributes."""
         data = self.coordinator.data[self.entity_description.key]
-        if data and hasattr(self.entity_description, "attributes_fn"):
+        if data is not None and hasattr(self.entity_description, "attributes_fn"):
             return json.loads(
                 json.dumps(
                     self.entity_description.attributes_fn(data),

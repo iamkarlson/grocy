@@ -25,14 +25,20 @@ from .const import (
     ATTR_CHORES,
     ATTR_EXPIRED_PRODUCTS,
     ATTR_EXPIRING_PRODUCTS,
+    ATTR_LOCATIONS,
     ATTR_MEAL_PLAN,
+    ATTR_MEAL_PLAN_SECTIONS,
     ATTR_MISSING_PRODUCTS,
     ATTR_OVERDUE_BATTERIES,
     ATTR_OVERDUE_CHORES,
     ATTR_OVERDUE_PRODUCTS,
     ATTR_OVERDUE_TASKS,
+    ATTR_PRODUCT_GROUPS,
+    ATTR_QUANTITY_UNITS,
     ATTR_RECIPES,
     ATTR_SHOPPING_LIST,
+    ATTR_SHOPPING_LISTS,
+    ATTR_SHOPPING_LOCATIONS,
     ATTR_STOCK,
     ATTR_TASKS,
     CONF_API_KEY,
@@ -56,14 +62,20 @@ class GrocyData:
         self.due_soon_days: int | None = None
         self.entity_update_method = {
             ATTR_STOCK: self.async_update_stock,
+            ATTR_LOCATIONS: self.async_update_locations,
+            ATTR_SHOPPING_LOCATIONS: self.async_update_shopping_locations,
+            ATTR_PRODUCT_GROUPS: self.async_update_product_groups,
+            ATTR_QUANTITY_UNITS: self.async_update_quantity_units,
             ATTR_CHORES: self.async_update_chores,
             ATTR_TASKS: self.async_update_tasks,
             ATTR_SHOPPING_LIST: self.async_update_shopping_list,
+            ATTR_SHOPPING_LISTS: self.async_update_shopping_lists,
             ATTR_EXPIRING_PRODUCTS: self.async_update_expiring_products,
             ATTR_EXPIRED_PRODUCTS: self.async_update_expired_products,
             ATTR_OVERDUE_PRODUCTS: self.async_update_overdue_products,
             ATTR_MISSING_PRODUCTS: self.async_update_missing_products,
             ATTR_MEAL_PLAN: self.async_update_meal_plan,
+            ATTR_MEAL_PLAN_SECTIONS: self.async_update_meal_plan_sections,
             ATTR_OVERDUE_CHORES: self.async_update_overdue_chores,
             ATTR_OVERDUE_TASKS: self.async_update_overdue_tasks,
             ATTR_BATTERIES: self.async_update_batteries,
@@ -102,6 +114,33 @@ class GrocyData:
             return self.api.stock.current(include_units=True)
 
         return await self.hass.async_add_executor_job(wrapper)
+
+    async def async_update_locations(self):
+        """Update Grocy storage locations."""
+        return await self._async_update_generic_collection(EntityType.LOCATIONS)
+
+    async def async_update_shopping_locations(self):
+        """Update Grocy shopping locations."""
+        return await self._async_update_generic_collection(
+            EntityType.SHOPPING_LOCATIONS
+        )
+
+    async def async_update_product_groups(self):
+        """Update Grocy product groups."""
+        return await self._async_update_generic_collection(EntityType.PRODUCT_GROUPS)
+
+    async def async_update_quantity_units(self):
+        """Update Grocy quantity units."""
+        return await self._async_update_generic_collection(EntityType.QUANTITY_UNITS)
+
+    async def _async_update_generic_collection(
+        self, entity_type: EntityType
+    ) -> list[dict[str, Any]]:
+        """Fetch a Grocy object collection."""
+        collection = await self.hass.async_add_executor_job(
+            self.api.generic.list, entity_type
+        )
+        return collection or []
 
     async def async_update_chores(self):
         """Update chores data."""
@@ -189,6 +228,10 @@ class GrocyData:
 
         return await self.hass.async_add_executor_job(wrapper)
 
+    async def async_update_shopping_lists(self):
+        """Update Grocy shopping-list definitions."""
+        return await self._async_update_generic_collection(EntityType.SHOPPING_LISTS)
+
     async def async_update_expiring_products(self):
         """Update expiring products data."""
 
@@ -245,6 +288,12 @@ class GrocyData:
             return sorted(plan, key=lambda item: item.meal_plan.day)
 
         return await self.hass.async_add_executor_job(wrapper)
+
+    async def async_update_meal_plan_sections(self):
+        """Update the configured meal plan sections."""
+        return await self._async_update_generic_collection(
+            EntityType.MEAL_PLAN_SECTIONS
+        )
 
     async def async_update_batteries(self) -> list[Battery]:
         """Update batteries."""

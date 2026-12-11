@@ -94,14 +94,32 @@
             "chores": {
                 "name": "Kućanski poslovi"
             },
+            "locations": {
+                "name": "Lokacije skladištenja"
+            },
             "meal_plan": {
                 "name": "Plan obroka"
+            },
+            "meal_plan_sections": {
+                "name": "Odjeljci plana obroka"
+            },
+            "product_groups": {
+                "name": "Grupe proizvoda"
+            },
+            "quantity_units": {
+                "name": "Jedinice količine"
             },
             "recipes": {
                 "name": "Recepti"
             },
             "shopping_list": {
                 "name": "Popis za kupnju"
+            },
+            "shopping_lists": {
+                "name": "Popisi za kupnju"
+            },
+            "shopping_locations": {
+                "name": "Lokacije za kupovinu"
             },
             "stock": {
                 "name": "Zaliha"
