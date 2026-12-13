@@ -1010,7 +1010,7 @@ async def test_transfer_product_between_locations_service(
         blocking=True,
     )
 
-    mock_grocy.stock.transfer_product.assert_called_once_with(5, 2.5, 2, 3)
+    mock_grocy.stock.transfer.assert_called_once_with(5, 2.5, 2, 3)
 
 
 @pytest.mark.feature("stock_management")
@@ -1054,7 +1054,7 @@ async def test_transfer_product_between_locations_rejects_same_location(
             blocking=True,
         )
 
-    mock_grocy.stock.transfer_product.assert_not_called()
+    mock_grocy.stock.transfer.assert_not_called()
 
 
 # ─── scan_barcode ────────────────────────────────────────────────────────────

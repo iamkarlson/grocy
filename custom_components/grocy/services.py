@@ -457,7 +457,7 @@ async def async_transfer_product_between_locations_service(
         raise ServiceValidationError(msg)
 
     def wrapper() -> None:
-        coordinator.grocy_api.stock.transfer_product(
+        coordinator.grocy_api.stock.transfer(
             data[SERVICE_PRODUCT_ID],
             data[SERVICE_AMOUNT],
             location_from,
