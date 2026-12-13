@@ -101,6 +101,18 @@ Set the stock amount of a product to the amount that you counted. Grocy adds or 
 | `location_id` | int | No | Location of the stock that is added |
 | `price` | string | No | Price per stock unit of the stock that is added |
 
+#### `grocy.transfer_product_between_locations`
+
+Transfer a quantity of a product between two storage locations. Grocy does not
+support this operation for products with tare weight handling enabled.
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `product_id` | int | Yes | Grocy product ID |
+| `amount` | float | Yes | Quantity to transfer, greater than zero |
+| `location_id_from` | int | Yes | Source storage location ID |
+| `location_id_to` | int | Yes | Destination storage location ID; must differ from the source |
+
 #### `grocy.scan_barcode`
 
 Add, consume or open the product with a barcode, or only look it up. For barcode scanners: an automation gets the barcode from the scanner and calls this action. The barcode can also be a Grocy label code such as `grcy:p:12`.

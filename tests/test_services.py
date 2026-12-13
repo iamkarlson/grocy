@@ -987,7 +987,77 @@ def test_inventory_product_schema_rejects_a_negative_amount() -> None:
         )
 
 
-# ─── scan_barcode ───────────────────────────────────────────────────────────
+# ─── transfer_product_between_locations ──────────────────────────────────────
+
+
+@pytest.mark.feature("stock_management")
+@pytest.mark.asyncio
+async def test_transfer_product_between_locations_service(
+    hass, mock_config_entry, mock_grocy
+) -> None:
+    """Verify a transfer action sends the product, amount, and both locations."""
+    _setup_services(hass, mock_config_entry, mock_grocy)
+
+    await hass.services.async_call(
+        DOMAIN,
+        services.SERVICE_TRANSFER_PRODUCT_BETWEEN_LOCATIONS,
+        {
+            services.SERVICE_PRODUCT_ID: "5",
+            services.SERVICE_AMOUNT: "2.5",
+            services.SERVICE_LOCATION_ID_FROM: "2",
+            services.SERVICE_LOCATION_ID_TO: "3",
+        },
+        blocking=True,
+    )
+
+    mock_grocy.stock.transfer.assert_called_once_with(5, 2.5, 2, 3)
+
+
+@pytest.mark.feature("stock_management")
+def test_transfer_product_between_locations_schema_rejects_invalid_values() -> None:
+    """Verify transfers require a positive amount and valid location IDs."""
+    base_data = {
+        services.SERVICE_PRODUCT_ID: 5,
+        services.SERVICE_AMOUNT: 1,
+        services.SERVICE_LOCATION_ID_FROM: 1,
+        services.SERVICE_LOCATION_ID_TO: 2,
+    }
+
+    for invalid_data in (
+        {**base_data, services.SERVICE_AMOUNT: 0},
+        {**base_data, services.SERVICE_AMOUNT: -1},
+        {**base_data, services.SERVICE_LOCATION_ID_FROM: 0},
+        {**base_data, services.SERVICE_LOCATION_ID_TO: 0},
+    ):
+        with pytest.raises(vol.Invalid):
+            services.SERVICE_TRANSFER_PRODUCT_BETWEEN_LOCATIONS_SCHEMA(invalid_data)
+
+
+@pytest.mark.feature("stock_management")
+@pytest.mark.asyncio
+async def test_transfer_product_between_locations_rejects_same_location(
+    hass, mock_config_entry, mock_grocy
+) -> None:
+    """Verify a transfer cannot use the same source and destination."""
+    _setup_services(hass, mock_config_entry, mock_grocy)
+
+    with pytest.raises(ServiceValidationError, match="must be different"):
+        await hass.services.async_call(
+            DOMAIN,
+            services.SERVICE_TRANSFER_PRODUCT_BETWEEN_LOCATIONS,
+            {
+                services.SERVICE_PRODUCT_ID: 5,
+                services.SERVICE_AMOUNT: 1,
+                services.SERVICE_LOCATION_ID_FROM: 2,
+                services.SERVICE_LOCATION_ID_TO: 2,
+            },
+            blocking=True,
+        )
+
+    mock_grocy.stock.transfer.assert_not_called()
+
+
+# ─── scan_barcode ────────────────────────────────────────────────────────────
 
 
 def _grocy_error(status: int, message: str) -> GrocyError:

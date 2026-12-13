@@ -21,7 +21,7 @@ from grocy.data_models.product import Product
 from grocy.errors import GrocyError
 from grocy.grocy_api_client import TransactionType
 
-from .const import ATTR_CHORES, ATTR_TASKS, DOMAIN
+from .const import ATTR_CHORES, ATTR_STOCK, ATTR_TASKS, DOMAIN
 from .coordinator import GrocyDataUpdateCoordinator
 
 SERVICE_PRODUCT_ID = "product_id"
@@ -45,6 +45,8 @@ SERVICE_OBJECT_ID = "object_id"
 SERVICE_LIST_ID = "list_id"
 SERVICE_NEW_AMOUNT = "new_amount"
 SERVICE_LOCATION_ID = "location_id"
+SERVICE_LOCATION_ID_FROM = "location_id_from"
+SERVICE_LOCATION_ID_TO = "location_id_to"
 SERVICE_RESCHEDULED_DATE = "rescheduled_date"
 SERVICE_ASSIGNED_TO = "assigned_to"
 SERVICE_BARCODE = "barcode"
@@ -199,6 +201,22 @@ SERVICE_INVENTORY_PRODUCT_SCHEMA = vol.Schema(
     }
 )
 
+SERVICE_TRANSFER_PRODUCT_BETWEEN_LOCATIONS = "transfer_product_between_locations"
+SERVICE_TRANSFER_PRODUCT_BETWEEN_LOCATIONS_SCHEMA = vol.Schema(
+    {
+        vol.Required(SERVICE_PRODUCT_ID): vol.Coerce(int),
+        vol.Required(SERVICE_AMOUNT): vol.All(
+            vol.Coerce(float), vol.Range(min=0, min_included=False)
+        ),
+        vol.Required(SERVICE_LOCATION_ID_FROM): vol.All(
+            vol.Coerce(int), vol.Range(min=1)
+        ),
+        vol.Required(SERVICE_LOCATION_ID_TO): vol.All(
+            vol.Coerce(int), vol.Range(min=1)
+        ),
+    }
+)
+
 SERVICE_RESCHEDULE_CHORE_SCHEMA = vol.Schema(
     {
         vol.Required(SERVICE_CHORE_ID): vol.Coerce(int),
@@ -243,6 +261,10 @@ SERVICES_WITH_ACCOMPANYING_SCHEMA: list[tuple[str, vol.Schema]] = [
     ),
     (SERVICE_SYNC_CALENDAR, SERVICE_SYNC_CALENDAR_SCHEMA),
     (SERVICE_INVENTORY_PRODUCT, SERVICE_INVENTORY_PRODUCT_SCHEMA),
+    (
+        SERVICE_TRANSFER_PRODUCT_BETWEEN_LOCATIONS,
+        SERVICE_TRANSFER_PRODUCT_BETWEEN_LOCATIONS_SCHEMA,
+    ),
     (SERVICE_RESCHEDULE_CHORE, SERVICE_RESCHEDULE_CHORE_SCHEMA),
 ]
 
@@ -311,6 +333,11 @@ def async_setup_services(hass: HomeAssistant) -> None:
 
         elif service == SERVICE_INVENTORY_PRODUCT:
             await async_inventory_product_service(hass, coordinator, service_data)
+
+        elif service == SERVICE_TRANSFER_PRODUCT_BETWEEN_LOCATIONS:
+            await async_transfer_product_between_locations_service(
+                hass, coordinator, service_data
+            )
 
         elif service == SERVICE_RESCHEDULE_CHORE:
             await async_reschedule_chore_service(hass, coordinator, service_data)
@@ -417,6 +444,28 @@ async def async_inventory_product_service(
         )
 
     await hass.async_add_executor_job(wrapper)
+
+
+async def async_transfer_product_between_locations_service(
+    hass: HomeAssistant, coordinator: GrocyDataUpdateCoordinator, data
+) -> None:
+    """Transfer a product quantity between two Grocy storage locations."""
+    location_from = data[SERVICE_LOCATION_ID_FROM]
+    location_to = data[SERVICE_LOCATION_ID_TO]
+    if location_from == location_to:
+        msg = "The source and destination locations must be different"
+        raise ServiceValidationError(msg)
+
+    def wrapper() -> None:
+        coordinator.grocy_api.stock.transfer(
+            data[SERVICE_PRODUCT_ID],
+            data[SERVICE_AMOUNT],
+            location_from,
+            location_to,
+        )
+
+    await hass.async_add_executor_job(wrapper)
+    await _async_force_update_entity(coordinator, ATTR_STOCK)
 
 
 def _scan_response(product: Product, mode: str, barcode: str) -> dict[str, Any]:
