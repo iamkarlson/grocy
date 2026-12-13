@@ -405,6 +405,43 @@ inventory_product:
       selector:
         text:
 
+transfer_product_between_locations:
+  name: Transfer Product Between Locations
+  description: Transfers a quantity of a product from one storage location to another. Not supported for products with tare weight handling enabled.
+  fields:
+    product_id:
+      name: Product Id
+      example: '3'
+      required: true
+      description: The id of the product to transfer
+      selector:
+        text:
+    amount:
+      name: Amount
+      example: 2
+      required: true
+      description: The amount to transfer in the product's stock unit
+      selector:
+        number:
+          min: 0.01
+          max: 100000
+          step: any
+          mode: box
+    location_id_from:
+      name: Source Location Id
+      example: '1'
+      required: true
+      description: The id of the storage location to transfer from
+      selector:
+        text:
+    location_id_to:
+      name: Destination Location Id
+      example: '2'
+      required: true
+      description: The id of the storage location to transfer to
+      selector:
+        text:
+
 reschedule_chore:
   name: Reschedule Chore
   description: Moves the next execution of a chore to another time. Without a time, the rescheduling is removed and Grocy calculates the next execution again.
